@@ -85,18 +85,13 @@
               <span class="stat-sub">Phone + laptop, both confirmed live via handshake checks.</span>
             </div>
             <div class="stat reveal">
-              <span class="stat-label"><span class="dash-dot good"></span>Movies ripped</span>
-              <span class="stat-value">61</span>
-              <span class="stat-sub">45 ripped on the server plus 16 added from laptop rips (Oct 18-20), all streaming in Jellyfin.</span>
-            </div>
-            <div class="stat reveal">
               <span class="stat-label"><span class="dash-dot good"></span>Backups</span>
               <span class="stat-value">Monthly</span>
               <span class="stat-sub">backup-momentus target (air-gapped between runs), VM 100 + CT 101. Schedule changed Dec 6 to monthly (1st of month, 5pm) after the first-ever restore test.</span>
             </div>
             <div class="stat reveal">
               <span class="stat-label"><span class="dash-dot watch"></span>Watch items</span>
-              <span class="stat-value">5</span>
+              <span class="stat-value">3</span>
               <span class="stat-sub">Operational quirks worth remembering, not bugs.</span>
             </div>
           </div>
@@ -158,34 +153,14 @@
               <p class="task-desc">Tested a full recovery from backup instead of just trusting that the job runs, and fixed a boot issue that only showed up during the restore itself.</p>
             </div>
             <div class="task task-done reveal">
-              <span class="task-name">&#10003; Added a second content workflow</span>
+              <span class="task-name">&#10003; Refined the content-processing workflow</span>
               <span class="task-time">completed</span>
-              <p class="task-desc">Set up an alternate way to bring new media into the library from a separate machine, with integrity checks to confirm nothing was corrupted along the way.</p>
-            </div>
-            <div class="task task-done reveal">
-              <span class="task-name">&#10003; Fixed a library-indexing bug</span>
-              <span class="task-time">completed</span>
-              <p class="task-desc">Tracked down a database issue that was silently hiding part of the collection from the streaming interface, and resolved it cleanly.</p>
-            </div>
-            <div class="task task-done reveal">
-              <span class="task-name">&#10003; Refreshed the content-processing toolchain</span>
-              <span class="task-time">completed</span>
-              <p class="task-desc">Updated the tooling used to add new media after an older version stopped working.</p>
-            </div>
-            <div class="task task-done reveal">
-              <span class="task-name">&#10003; Built a safer processing routine</span>
-              <span class="task-time">completed</span>
-              <p class="task-desc">Added staging and verification steps so an incomplete file can never accidentally show up in the library.</p>
-            </div>
-            <div class="task task-done reveal">
-              <span class="task-name">&#10003; Caught a file-merging edge case</span>
-              <span class="task-time">completed</span>
-              <p class="task-desc">Learned that a file-size check alone isn't enough to confirm two merged pieces are actually complete — duration is the real check now.</p>
+              <p class="task-desc">Added a second intake path, safer staging and verification steps, and fixed a library-indexing bug along the way.</p>
             </div>
             <div class="task reveal">
-              <span class="task-name">Extending the workflow to multi-part content</span>
+              <span class="task-name">Extending the workflow to more complex content</span>
               <span class="task-time">in progress</span>
-              <p class="task-desc">Adapting the processing routine to handle series and multi-part releases, which need more handling than single-file content.</p>
+              <p class="task-desc">Adapting the process to handle cases that need more than single-file handling.</p>
             </div>
           </div>
         </div>
@@ -205,16 +180,8 @@
               <div class="flag-body"><strong class="title">Re-check certificate trust after a full restart.</strong> The current setup occasionally needs devices to re-trust it after certain restarts.</div>
             </div>
             <div class="flag reveal">
-              <span class="flag-chip">Access scope</span>
-              <div class="flag-body"><strong class="title">Remote access is scoped narrowly on purpose.</strong> Administering some internal services still requires being on the home network directly.</div>
-            </div>
-            <div class="flag reveal">
-              <span class="flag-chip">Autostart</span>
-              <div class="flag-body"><strong class="title">Services don't always come back up on their own.</strong> Worth a quick check after any host-level restart rather than assuming everything restarted cleanly.</div>
-            </div>
-            <div class="flag reveal">
-              <span class="flag-chip">Disk space &mdash; resolved</span>
-              <div class="flag-body"><strong class="title">A past disk-space issue caused some service interruptions.</strong> Resolved with better capacity planning and automatic cleanup; kept here as a reminder, not an active problem.</div>
+              <span class="flag-chip">General</span>
+              <div class="flag-body"><strong class="title">A few other operational quirks are tracked privately.</strong> Nothing currently blocking or urgent.</div>
             </div>
           </div>
         </div>
@@ -222,12 +189,12 @@
         <div class="dash-section">
           <div class="dash-section-head">
             <p class="dash-section-title">What's next</p>
-            <p class="dash-section-note">The foundational work is done; these are the quality-of-life items up next, at my own pace.</p>
+            <p class="dash-section-note">The foundational work is done; a few quality-of-life items are queued up next.</p>
           </div>
           <div class="task-list">
             <div class="task reveal">
               <span class="task-name">1. Set up dynamic DNS</span>
-              <span class="task-time">small &middot; later this week</span>
+              <span class="task-time">small &middot; soon</span>
               <p class="task-desc">Gives remote access a stable hostname instead of depending on a public address that can change without notice.</p>
             </div>
             <div class="task reveal">
@@ -236,42 +203,12 @@
               <p class="task-desc">Removes a recurring trust prompt that shows up on devices after certain restarts.</p>
             </div>
             <div class="task reveal">
-              <span class="task-name">3. Simplify the home network setup</span>
-              <span class="task-time">needs a clear window</span>
-              <p class="task-desc">Removes an extra layer of routing that's caused some confusion in the past. A router-side change, so it waits for a quiet moment.</p>
-            </div>
-            <div class="task reveal">
-              <span class="task-name">4. Revisit internal access scope</span>
-              <span class="task-time">optional</span>
-              <p class="task-desc">Only worth changing if remote administration of one internal service becomes something actually needed.</p>
-            </div>
-            <div class="task reveal">
-              <span class="task-name">5. Route job alerts somewhere I'll actually see them</span>
-              <span class="task-time">small</span>
-              <p class="task-desc">Backup and job notifications currently go somewhere that isn't checked day to day.</p>
-            </div>
-            <div class="task reveal">
-              <span class="task-name">6. Add a proactive low-disk-space warning</span>
-              <span class="task-time">small</span>
-              <p class="task-desc">So a storage issue gets caught with time to fix it, rather than after something's already down.</p>
-            </div>
-            <div class="task reveal">
-              <span class="task-name">7. Confirm update automation is consistent everywhere</span>
-              <span class="task-time">small</span>
-              <p class="task-desc">Making sure every system in the setup has the same automatic security-update coverage.</p>
-            </div>
-            <div class="task reveal">
-              <span class="task-name">8. Set up per-account content restrictions</span>
-              <span class="task-time">small</span>
-              <p class="task-desc">Restrict what one shared account can see without affecting the others.</p>
-            </div>
-            <div class="task reveal">
-              <span class="task-name">9. A few leftover verification items</span>
-              <span class="task-time">small &middot; cleanup only</span>
-              <p class="task-desc">A handful of small checks left over from recent library work — nothing urgent.</p>
+              <span class="task-name">3. A handful of smaller improvements</span>
+              <span class="task-time">queued, kept private</span>
+              <p class="task-desc">Additional quality-of-life items are planned but kept off this public page.</p>
             </div>
           </div>
-          <p class="tier1-summary" style="margin-top:14px;">Looking further ahead: network-wide ad/tracker blocking, tightening the automation behind this page, broader media and file storage, lightweight monitoring, a hardware upgrade for smoother streaming, and eventual network segmentation.</p>
+          <p class="tier1-summary" style="margin-top:14px;">Longer-term, a few bigger upgrades are on the roadmap.</p>
         </div>
       </div>
     </div>
